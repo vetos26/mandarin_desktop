@@ -1,0 +1,1 @@
+cb2b66ede459c83df642f8990bef777bd7fa9f29f6d76c78ff95087f64cb4b14  downloads/mandarin-desktop_1.0.0_amd64.deb
