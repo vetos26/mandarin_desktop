@@ -1,0 +1,46 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Mandarin Desktop
+Source: https://github.com/vetos26/mandarin_desktop
+
+Files: *
+Copyright: 2026 Mandarin Desktop contributors
+License: MIT
+
+Files: usr/lib/mandarin-desktop/lib/PySide6/*
+ usr/lib/mandarin-desktop/lib/shiboken6/*
+Copyright: 2026 The Qt Company Ltd.
+           2026 The PySide project contributors
+License: LGPL-3.0
+ Qt 6 и PySide6 распространяются по лицензии GNU Lesser General Public
+ License версии 3. Полный текст лицензии находится в системе по пути
+ /usr/share/common-licenses/LGPL-3, а также на сайтах
+ https://www.gnu.org/licenses/lgpl-3.0.html и
+ https://www.qt.io/licensing/.
+ .
+ Библиотеки установлены как отдельные файлы в /usr/lib/mandarin-desktop/lib
+ и могут быть заменены совместимой версией Qt/PySide6.
+
+Files: usr/share/fonts/truetype/inter/*
+Copyright: 2016 The Inter Project Authors
+License: OFL-1.1
+ Полный текст SIL Open Font License 1.1 находится в файле
+ /usr/share/doc/mandarin-desktop/Inter-OFL.txt.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.

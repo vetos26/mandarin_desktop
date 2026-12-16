@@ -1,0 +1,20 @@
+Package: mandarin-desktop
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Mandarin Desktop contributors <vetos26@users.noreply.github.com>
+Installed-Size: @INSTALLED_SIZE@
+Depends: python3 (>= 3.10), libc6 (>= 2.34), libstdc++6, libglib2.0-0, libx11-6, libx11-xcb1, libxcb1, libxcb-cursor0, libxcb-glx0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-randr0, libxcb-render0, libxcb-render-util0, libxcb-shape0, libxcb-shm0, libxcb-sync1, libxcb-util1, libxcb-xfixes0, libxcb-xkb1, libxkbcommon0, libxkbcommon-x11-0, libgl1, libegl1, libdbus-1-3, libfontconfig1, libfreetype6, libpng16-16, libzstd1, zlib1g, libbrotli1, libexpat1, libpcre2-8-0, libssl3, ca-certificates, libxi6, libsm6, libice6
+Recommends: fonts-noto-color-emoji
+Section: net
+Priority: optional
+Homepage: https://github.com/vetos26/mandarin_desktop
+Description: клиент мессенджера Mandarin на протоколе CLEMA 2.0
+ Mandarin Desktop — десктопный клиент Mandarin на Python и Qt 6.
+ Работает по протоколу CLEMA 2.0 поверх WebSocket (wss://<host>/ws):
+ рукопожатие connection.hello, авторизация по коду подтверждения,
+ личные чаты, группы, каналы, реакции, статусы «печатает…» и presence.
+ .
+ Интерфейс оранжево-белый, со сплэш-экраном при запуске.
+ .
+ В пакет включены Qt 6.12 и PySide6 6.12 (LGPL-3.0), поэтому отдельная
+ установка Python-зависимостей не требуется.

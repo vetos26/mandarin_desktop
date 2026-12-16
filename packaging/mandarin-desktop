@@ -1,0 +1,36 @@
+#!/bin/sh
+# Обёртка для запуска Mandarin Desktop из системного python3.
+# Код приложения и встроенные Qt 6 / PySide6 лежат в /usr/lib/mandarin-desktop.
+set -e
+
+# Пакет ставится в /usr/lib/mandarin-desktop; путь вычисляется относительно
+# самого скрипта, поэтому распакованную копию тоже можно запустить.
+SELF_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PREFIX="$(CDPATH= cd -- "$SELF_DIR/../lib/mandarin-desktop" 2>/dev/null && pwd || echo /usr/lib/mandarin-desktop)"
+
+export PYTHONPATH="$PREFIX/app:$PREFIX/lib${PYTHONPATH:+:$PYTHONPATH}"
+export LD_LIBRARY_PATH="$PREFIX/lib/PySide6/Qt/lib:$PREFIX/lib/shiboken6${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export QT_PLUGIN_PATH="$PREFIX/lib/PySide6/Qt/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$PREFIX/lib/PySide6/Qt/plugins/platforms"
+
+fail() {
+    printf 'mandarin-desktop: %s\n' "$1" >&2
+    if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+        if command -v zenity >/dev/null 2>&1; then
+            zenity --error --title="Mandarin Desktop" --text="$1" >/dev/null 2>&1 || true
+        elif command -v xmessage >/dev/null 2>&1; then
+            xmessage -center "Mandarin Desktop: $1" >/dev/null 2>&1 || true
+        fi
+    fi
+    exit 1
+}
+
+command -v python3 >/dev/null 2>&1 || fail "не найден python3. Установите пакет python3."
+
+python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' \
+    || fail "нужен Python 3.10 или новее (найден $(python3 -V 2>&1 | cut -d' ' -f2))."
+
+python3 -c 'import PySide6.QtWidgets' 2>/dev/null \
+    || fail "не удалось загрузить Qt. Проверьте, что установлены системные библиотеки: libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, libfontconfig1."
+
+exec python3 -m mandarin "$@"

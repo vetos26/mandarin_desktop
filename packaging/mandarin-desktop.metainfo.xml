@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>mandarin-desktop</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Mandarin Desktop</name>
+  <summary>Клиент Mandarin на протоколе CLEMA 2.0</summary>
+  <summary xml:lang="en">Mandarin messenger client for the CLEMA 2.0 protocol</summary>
+  <description>
+    <p>
+      Mandarin Desktop — десктопный клиент мессенджера Mandarin на Python и Qt 6.
+      Работает по протоколу CLEMA 2.0 поверх WebSocket: рукопожатие
+      connection.hello, авторизация по коду подтверждения, личные чаты, группы,
+      каналы, реакции, статусы «печатает…» и presence.
+    </p>
+    <p>
+      Интерфейс выполнен в фирменной оранжево-белой гамме и открывается
+      сплэш-экраном с прогрессом загрузки.
+    </p>
+  </description>
+  <launchable type="desktop-id">mandarin-desktop.desktop</launchable>
+  <url type="homepage">https://github.com/vetos26/mandarin_desktop</url>
+  <url type="bugtracker">https://github.com/vetos26/mandarin_desktop/issues</url>
+  <developer_name>Mandarin Desktop contributors</developer_name>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+  </categories>
+  <keywords>
+    <keyword>chat</keyword>
+    <keyword>messenger</keyword>
+    <keyword>mandarin</keyword>
+    <keyword>clema</keyword>
+    <keyword>чат</keyword>
+    <keyword>мессенджер</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-16"/>
+  </releases>
+</component>

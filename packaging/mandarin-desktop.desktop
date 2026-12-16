@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Mandarin Desktop
+Name[ru]=Mandarin Desktop
+GenericName=Messenger
+GenericName[ru]=Мессенджер
+Comment=Клиент Mandarin на протоколе CLEMA 2.0
+Comment[ru]=Клиент Mandarin на протоколе CLEMA 2.0
+Exec=mandarin-desktop
+Icon=mandarin-desktop
+Terminal=false
+Categories=Network;InstantMessaging;Qt;
+Keywords=chat;messenger;mandarin;clema;чат;мессенджер;
+StartupNotify=true

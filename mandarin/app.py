@@ -463,6 +463,7 @@ def run(argv: list[str] | None = None) -> int:
     QGuiApplication.setApplicationName(APP_NAME)
     QGuiApplication.setOrganizationName("Mandarin")
     QGuiApplication.setApplicationVersion(__version__)
+    QGuiApplication.setDesktopFileName("mandarin-desktop")
 
     app = QApplication(sys.argv[:1])
     app.setApplicationName(APP_NAME)

@@ -77,6 +77,37 @@ CLI-параметры: `--demo`, `--server wss://host/ws`, `--language ru-RU`,
 автоответы, реакции и вложения, поэтому весь интерфейс можно посмотреть без
 аккаунта и сети.
 
+### Установка из .deb
+
+Для Debian 12+ и Ubuntu 22.04+ (glibc 2.34, Python 3.10+) есть готовый пакет:
+
+```bash
+sudo apt install ./mandarin-desktop_1.0.0_amd64.deb
+mandarin-desktop          # из меню «Приложения» или из терминала
+mandarin-desktop --demo   # демо-режим
+```
+
+Пакет самодостаточный: вместе с кодом в `/usr/lib/mandarin-desktop` кладутся
+Qt 6.12 и PySide6 6.12 из окружения сборки (LGPL-3.0), поэтому `pip` и
+виртуальное окружение на целевой машине не нужны. Устанавливаются шрифты Inter,
+иконки hicolor, ярлык меню, AppStream-метаданные и man-страница. На диске пакет
+занимает ~91 МБ, сам `.deb` — ~24 МБ.
+
+Собрать пакет заново (нужны `dpkg-deb` и PySide6, например в `.venv`):
+
+```bash
+packaging/build_deb.sh
+# → packaging/output/mandarin-desktop_1.0.0_amd64.deb
+
+OUT_DIR=/tmp/out packaging/build_deb.sh          # другой каталог вывода
+PYTHON=/usr/bin/python3 packaging/build_deb.sh   # системный PySide6
+```
+
+Версия пакета берётся из `mandarin/__init__.py`. Скрипт собирает Qt-библиотеки
+по фактическим зависимостям (`readelf`/`ldd`), чтобы в пакет не попали
+WebEngine, QML и 3D-модули; `DEBIAN/control` перечисляет только системные
+библиотеки X11/Wayland/GL.
+
 ### Подключение к серверу Mandarin
 
 1. Запустите `python main.py` (по умолчанию `wss://mandarin.im/ws`).
@@ -157,6 +188,8 @@ mandarin/
 tests/                  40 тестов: протокол, модели, store, демо-сценарий, UI
 tools/screenshots.py    генерация скриншотов для документации
 docs/screenshots/       PNG-скриншоты из README
+packaging/              сборка .deb: launcher, .desktop, AppStream, man, шрифты
+packaging/build_deb.sh  скрипт сборки пакета (dpkg-deb, без debhelper)
 ```
 
 Qt отвечает только за представление: сеть, протокол и состояние живут в

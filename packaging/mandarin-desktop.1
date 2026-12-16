@@ -1,0 +1,50 @@
+.TH MANDARIN-DESKTOP 1 "2026-12-16" "Mandarin Desktop 1.0.0" "Руководство пользователя"
+.SH НАЗВАНИЕ
+mandarin-desktop \- клиент мессенджера Mandarin на протоколе CLEMA 2.0
+.SH СИНТАКСИС
+.B mandarin-desktop
+.RI [ параметры ]
+.SH ОПИСАНИЕ
+.B mandarin-desktop
+— десктопное приложение на Python и Qt 6. Подключается к серверу Mandarin по
+протоколу CLEMA 2.0 поверх WebSocket (WSS), авторизуется по коду подтверждения и
+работает с личными чатами, группами и каналами.
+.PP
+Пакет содержит собственные библиотеки Qt 6.12 и PySide6 6.12, поэтому
+дополнительные Python-пакеты не требуются.
+.SH ПАРАМЕТРЫ
+.TP
+.B \-\-demo
+Запустить локальный демо-сервер и войти в него. Номер телефона — любой, код
+подтверждения — 1234.
+.TP
+.BI \-\-server " АДРЕС"
+WebSocket-адрес сервера, например
+.IR wss://mandarin.im/ws .
+.TP
+.BI \-\-language " ЯЗЫК"
+Язык интерфейса и сессии в формате BCP 47 (по умолчанию
+.IR ru-RU ).
+.TP
+.B \-\-verbose
+Подробный журнал в stderr.
+.TP
+.B \-\-version
+Показать версию и выйти.
+.TP
+.B \-\-help
+Показать справку и выйти.
+.SH ФАЙЛЫ
+.TP
+.I ~/.config/Mandarin/Mandarin Desktop/settings.json
+Настройки, адрес сервера и токены сессии (права 0600).
+.TP
+.I /usr/lib/mandarin-desktop
+Код приложения и встроенные Qt/PySide6.
+.TP
+.I /usr/share/applications/mandarin-desktop.desktop
+Пункт меню приложений.
+.SH СМ. ТАКЖЕ
+Документация протокола CLEMA: https://mandarin.im/docs/clema/
+.SH АВТОР
+Mandarin Desktop contributors.

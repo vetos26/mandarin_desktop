@@ -19,3 +19,7 @@ dist/
 # Системное
 .DS_Store
 Thumbs.db
+
+# Артефакты сборки .deb
+build/
+packaging/output/
