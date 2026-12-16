@@ -6,7 +6,7 @@ import time
 from typing import Any
 
 from PySide6.QtCore import QEvent, QPoint, QSize, Qt, Signal
-from PySide6.QtGui import QTextCursor
+from PySide6.QtGui import QIcon, QTextCursor
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
@@ -177,7 +177,11 @@ class Composer(QWidget):
         self._send.setObjectName("SendButton")
         self._send.setFixedSize(42, 42)
         self._send.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._send.setIcon(icons.icon("send", "#FFFFFF", 19))
+        send_icon = icons.icon("send", "#FFFFFF", 19)
+        send_icon.addPixmap(
+            icons.pixmap("send", "#E4C0A1", 19), QIcon.Mode.Disabled, QIcon.State.Off
+        )
+        self._send.setIcon(send_icon)
         self._send.setIconSize(QSize(19, 19))
         self._send.setToolTip("Отправить (Enter)")
         self._send.clicked.connect(self._submit)
