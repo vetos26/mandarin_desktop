@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mandarin-desktop"
+version = "1.0.0"
+description = "Mandarin Desktop — клиент мессенджера Mandarin на протоколе CLEMA 2.0 (Python + Qt 6 / PySide6)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mandarin Desktop contributors" }]
+dependencies = ["PySide6>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mandarin-desktop = "mandarin.__main__:main"
+
+[tool.setuptools]
+packages = ["mandarin", "mandarin.clema", "mandarin.demo", "mandarin.ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["mandarin", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "S", "TRY"]
+ignore = ["TRY003", "TRY300", "S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"tools/*" = ["S101", "T201", "E402"]
+"mandarin/ui/icons.py" = ["E501"]
+"mandarin/demo/*" = ["S101", "S105"]
